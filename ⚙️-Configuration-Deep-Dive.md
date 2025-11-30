@@ -1,6 +1,6 @@
-# 2. ⚙️ Configuration Deep Dive
+## 1. ⚙️ Configuration Deep Dive
 
-Die `Logs.configure()` Methode ist das zentrale Kontrollzentrum. Sie sollte **nur einmal** beim Start der Anwendung aufgerufen werden.
+Die `Logs.configure()` Methode bietet eine zentrale Kontrolle über File-Rotation, Sicherheits-Features und Ausgabeformate.
 
 ### `Logs.configure(...)` Parameter-Referenz
 
@@ -9,17 +9,15 @@ Die `Logs.configure()` Methode ist das zentrale Kontrollzentrum. Sie sollte **nu
 | `min_level` | `LogLevel` | `INFO` | Definiert das unterste Level, das an **Konsole UND File** ausgegeben wird. |
 | `log_file` | `str` | `None` | Pfad zur Log-Datei. **Aktiviert File-Logging.** |
 | `max_file_size` | `int` | 10 MB | **Rotation:** Maximale Größe der Log-Datei in Bytes. |
-| `backup_count` | `int` | 3 | **Rotation:** Anzahl der zu behaltenden rotierten `.log` oder `.log.gz` Backups. |
+| `backup_count` | `int` | 3 | **Rotation:** Anzahl der zu behaltenden rotierten Backups. |
 | `enable_compression` | `bool` | `False` | **Rotation:** Komprimiert rotierte Dateien in das GZip-Format (`.gz`). |
 | `format_type` | `LogFormat` | `STANDARD` | Die Format-Vorlage: `SIMPLE`, `STANDARD`, `DETAILED`, **`JSON`**. |
 | `show_metadata` | `bool` | `False` | Fügt Quelldatei, Zeilennummer und aufrufende Funktion zum Log-Eintrag hinzu. |
-| `environment` | `str` | `DEV` | **Neu:** Definiert die Umgebung. Steuert die **Environment-Aware Coloring**. |
-| `show_timestamp` | `bool` | `True` | Schaltet den Zeitstempel an/aus. |
-| `timestamp_format` | `str` | `"%Y-%m-%d %H:%M:%S"` | Python `strftime`-Format für den Zeitstempel. |
+| `environment` | `str` | `DEV` | **Intelligent:** Definiert die Umgebung. Steuert die **Environment-Aware Coloring**. |
 
-### JSON-Format und strukturierte Logs
+### JSON-Format und Strukturierte Logs
 
-Bei Verwendung von `LogFormat.JSON` werden alle Metadaten (`kwargs`) als strukturierte Felder im JSON-Objekt gespeichert.
+`LogFormat.JSON` ist die **Best Practice für Produktion**, da es alle Metadaten (`kwargs`) als strukturierte Felder für Log-Aggregatoren speichert.
 
 ```python
 # Log-Aufruf
